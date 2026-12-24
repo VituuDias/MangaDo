@@ -37,7 +37,10 @@ public class MangaController {
         return mangaService.create(request, user.userId());
     }
 
-
-
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id, @AuthenticationPrincipal JWTUserData user){
+        mangaService.deletarManga(id, user.userId());
+    }
 
 }

@@ -65,5 +65,11 @@ public class MangaService {
         return MangaResponse.from(mangaRepository.save(manga));
     }
 
+    @Transactional
+    public void deletarManga(Long id, Long userId){
+        Manga manga = mangaRepository.findByIdAndUserId(id, userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Manga não encontrado!"));
+        mangaRepository.delete(manga);
+    }
 
 }
